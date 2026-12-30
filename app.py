@@ -190,7 +190,15 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checke
     font-size: 0.98rem;
     color: #CBD5E1;
     margin: 0 auto;
-    max-width: 68ch;
+    max-width: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 992px) {
+    .hero-subtitle {
+        white-space: normal;
+        max-width: 60ch;
+    }
 }
 
 /* KPI / Info cards */
