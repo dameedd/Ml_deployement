@@ -4,9 +4,9 @@ import joblib
 import pandas as pd
 from pathlib import Path
 
-# =====================================================
+# ============================================================
 # 1. APPLICATION CONFIGURATION
-# =====================================================
+# ============================================================
 
 st.set_page_config(
     page_title="Customer Intelligence | Churn Prediction",
@@ -19,53 +19,56 @@ BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "customer_churn_model.joblib"
 
 
-# =====================================================
-# 2. PROFESSIONAL UI DESIGN
-# =====================================================
+# ============================================================
+# 2. PROFESSIONAL UI THEME
+# ============================================================
 
 st.markdown("""
 <style>
 
-/* Main application background */
+/* ---------- GLOBAL THEME ---------- */
+
 .stApp {
-    background: #F3F6FA;
+    background-color: #F3F6FA;
     color: #172B45;
 }
 
-/* Main content alignment */
 .block-container {
-    max-width: 1450px;
-    padding-top: 1.8rem;
-    padding-bottom: 2rem;
+    max-width: 1500px;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
     padding-left: 2.5rem;
     padding-right: 2.5rem;
 }
 
-/* Sidebar */
+/* ---------- SIDEBAR ---------- */
+
 [data-testid="stSidebar"] {
-    background: #12263F;
-    border-right: 1px solid #263D57;
+    background-color: #12263F;
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #E5EDF5;
 }
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] label {
-    color: #FFFFFF;
+[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
 }
 
-/* Sidebar divider */
 [data-testid="stSidebar"] hr {
     border-color: #40546B;
 }
 
-/* Main headings */
+/* ---------- HEADINGS ---------- */
+
 h1 {
     color: #12263F !important;
     font-size: 32px !important;
@@ -75,74 +78,61 @@ h1 {
 h2 {
     color: #183B56 !important;
     font-size: 23px !important;
+    font-weight: 700 !important;
 }
 
 h3 {
     color: #176B87 !important;
     font-size: 17px !important;
+    font-weight: 700 !important;
 }
 
-/* General text */
-p, label {
-    color: #334155;
+/* ---------- TEXT ---------- */
+
+p {
+    color: #475569;
 }
 
-/* Input fields */
-div[data-baseweb="select"] > div,
-div[data-baseweb="input"] > div {
-    background: #FFFFFF !important;
-    border: 1px solid #D9E2EC !important;
+/* ---------- INPUTS ---------- */
+
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D8E1EB !important;
     border-radius: 8px !important;
     min-height: 42px;
 }
 
-/* Input text */
+div[data-baseweb="input"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D8E1EB !important;
+    border-radius: 8px !important;
+    min-height: 42px;
+}
+
 div[data-baseweb="select"] span,
 div[data-baseweb="input"] input {
     color: #172B45 !important;
 }
 
-/* Input labels */
 [data-testid="stWidgetLabel"] p {
     color: #34445A !important;
-    font-weight: 600 !important;
     font-size: 13px !important;
+    font-weight: 600 !important;
 }
 
-/* Form cards */
+/* ---------- FORM CONTAINERS ---------- */
+
 [data-testid="stForm"] {
-    background: #FFFFFF;
+    background-color: #FFFFFF;
     border: 1px solid #E1E8F0;
     border-radius: 14px;
     padding: 22px;
 }
 
-/* Regular containers */
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF;
-    border: 1px solid #E1E8F0;
-    border-radius: 12px;
-}
+/* ---------- METRIC CARDS ---------- */
 
-/* Primary buttons */
-.stFormSubmitButton button {
-    background: #176B87 !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 9px !important;
-    height: 48px;
-    font-weight: 700;
-    font-size: 15px;
-}
-
-.stFormSubmitButton button:hover {
-    background: #10536C !important;
-    color: #FFFFFF !important;
-}
-
-/* Metrics */
 [data-testid="stMetric"] {
-    background: #FFFFFF;
+    background-color: #FFFFFF;
     border: 1px solid #E1E8F0;
     border-radius: 12px;
     padding: 18px;
@@ -154,38 +144,60 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 [data-testid="stMetricValue"] {
     color: #12263F !important;
-    font-weight: 750;
+    font-weight: 750 !important;
 }
 
-/* Progress */
+/* ---------- BUTTONS ---------- */
+
+.stFormSubmitButton button {
+    background-color: #176B87 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9px !important;
+    min-height: 48px;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+.stFormSubmitButton button:hover {
+    background-color: #10536C !important;
+    color: #FFFFFF !important;
+}
+
+/* ---------- PROGRESS ---------- */
+
 .stProgress > div > div > div {
-    background: #159B8B !important;
+    background-color: #159B8B !important;
 }
 
-/* Expanders */
+/* ---------- EXPANDERS ---------- */
+
 [data-testid="stExpander"] {
-    background: #FFFFFF;
+    background-color: #FFFFFF;
     border: 1px solid #E1E8F0;
     border-radius: 10px;
 }
 
-/* Tables */
-[data-testid="stDataFrame"] {
-    border: 1px solid #E1E8F0;
-    border-radius: 10px;
+/* ---------- DIVIDERS ---------- */
+
+hr {
+    border-color: #E1E8F0;
 }
 
-/* Hide unnecessary Streamlit toolbar */
-#MainMenu {
-    visibility: hidden;
-}
+/* ---------- FOOTER ---------- */
 
 footer {
     visibility: hidden;
 }
 
-/* Mobile responsive spacing */
+#MainMenu {
+    visibility: hidden;
+}
+
+/* ---------- MOBILE RESPONSIVENESS ---------- */
+
 @media (max-width: 768px) {
+
     .block-container {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -195,15 +207,23 @@ footer {
     h1 {
         font-size: 25px !important;
     }
+
+    h2 {
+        font-size: 20px !important;
+    }
+
+    [data-testid="stForm"] {
+        padding: 12px;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 3. LOAD MACHINE LEARNING MODEL
-# =====================================================
+# ============================================================
+# 3. LOAD TRAINED MACHINE LEARNING MODEL
+# ============================================================
 
 @st.cache_resource
 def load_model():
@@ -224,40 +244,38 @@ try:
 
 except Exception as e:
 
-    st.error(f"Model loading failed: {e}")
+    st.error(f"Unable to load trained model: {e}")
     st.stop()
 
 
-# =====================================================
-# 4. SIDEBAR DESIGN
-# =====================================================
+# ============================================================
+# 4. SIDEBAR
+# ============================================================
 
 with st.sidebar:
 
     st.markdown("""
     <div style="padding: 8px 0 18px 0;">
 
-        <div style="
-            font-size: 30px;
-            margin-bottom: 8px;">
+        <div style="font-size:32px; margin-bottom:8px;">
             📊
         </div>
 
         <div style="
-            font-size: 20px;
-            font-weight: 800;
-            color: #FFFFFF;">
+            font-size:19px;
+            font-weight:800;
+            color:#FFFFFF;">
             CUSTOMER
             <span style="color:#55D6C2;">
-            INTELLIGENCE
+                INTELLIGENCE
             </span>
         </div>
 
         <div style="
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: #B7C8D9;
-            margin-top: 6px;">
+            font-size:10px;
+            letter-spacing:2px;
+            color:#B7C8D9;
+            margin-top:7px;">
             PREDICTIVE ANALYTICS PLATFORM
         </div>
 
@@ -274,20 +292,18 @@ with st.sidebar:
         padding:12px;
         border-radius:8px;
         border-left:4px solid #55D6C2;
-        color:white;
+        color:#FFFFFF;
         font-weight:600;">
         ▣ &nbsp; Prediction Dashboard
     </div>
+    """, unsafe_allow_html=True)
 
-    <div style="
-        padding:13px;
-        color:#D7E1EC;">
+    st.markdown("""
+    <div style="padding:12px 8px; color:#D7E1EC;">
         ◉ &nbsp; Customer Assessment
     </div>
 
-    <div style="
-        padding:13px;
-        color:#D7E1EC;">
+    <div style="padding:12px 8px; color:#D7E1EC;">
         ◈ &nbsp; Model Information
     </div>
     """, unsafe_allow_html=True)
@@ -296,24 +312,9 @@ with st.sidebar:
 
     st.markdown("### MODEL CONFIGURATION")
 
-    st.caption("Selected Algorithm")
+    st.caption("Selected Machine Learning Model")
 
-    st.markdown(
-        f"""
-        <div style="
-            background:#1D3B57;
-            border-radius:8px;
-            padding:12px;
-            color:white;
-            font-size:14px;
-            font-weight:600;">
-            🤖 {model_name}
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.write("")
+    st.info(model_name)
 
     st.metric(
         "Decision Threshold",
@@ -325,75 +326,71 @@ with st.sidebar:
     st.markdown("""
     <div style="
         font-size:11px;
-        color:#AABBCD;
+        color:#B7C8D9;
         line-height:1.8;">
         CUSTOMER RETENTION ANALYTICS<br>
-        MACHINE LEARNING APPLICATION<br><br>
-        Version 1.0
+        MACHINE LEARNING APPLICATION<br>
+        VERSION 1.0
     </div>
     """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 5. MAIN HEADER
-# =====================================================
+# ============================================================
+# 5. MAIN DASHBOARD HEADER
+# ============================================================
 
-st.markdown("""
-<div style="margin-bottom:8px;">
+st.markdown(
+    "<p style='color:#159B8B; font-size:12px; "
+    "font-weight:700; letter-spacing:2px; margin-bottom:5px;'>"
+    "ANALYTICS / CUSTOMER RETENTION</p>",
+    unsafe_allow_html=True
+)
 
-    <div style="
-        font-size:12px;
-        font-weight:700;
-        color:#159B8B;
-        letter-spacing:2px;">
-        ANALYTICS / CUSTOMER RETENTION
-    </div>
+st.title("Customer Churn Prediction")
 
-    <h1 style="margin-top:8px;">
-        Customer Churn Prediction
-    </h1>
-
+st.markdown(
+    """
     <p style="
         color:#64748B;
         font-size:15px;
-        margin-top:-8px;">
+        margin-top:-10px;">
         Intelligent customer analytics and predictive
         retention management.
     </p>
-
-</div>
-""", unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True
+)
 
 st.divider()
 
 
-# =====================================================
-# 6. INFORMATION CARDS
-# =====================================================
+# ============================================================
+# 6. DASHBOARD INFORMATION CARDS
+# ============================================================
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3, gap="medium")
 
 with col1:
 
     st.markdown("""
     <div style="
-        background:white;
-        padding:17px;
-        border-radius:12px;
+        background:#FFFFFF;
         border:1px solid #E1E8F0;
         border-left:4px solid #176B87;
-        min-height:95px;">
+        border-radius:12px;
+        padding:17px;
+        min-height:100px;">
 
-        <div style="color:#64748B;font-size:12px;">
-        APPLICATION
+        <div style="font-size:12px; color:#64748B;">
+            APPLICATION
         </div>
 
         <div style="
             color:#12263F;
-            font-size:17px;
+            font-size:18px;
             font-weight:700;
-            margin-top:8px;">
-        Churn Prediction
+            margin-top:10px;">
+            Customer Prediction
         </div>
 
     </div>
@@ -403,23 +400,23 @@ with col2:
 
     st.markdown("""
     <div style="
-        background:white;
-        padding:17px;
-        border-radius:12px;
+        background:#FFFFFF;
         border:1px solid #E1E8F0;
         border-left:4px solid #159B8B;
-        min-height:95px;">
+        border-radius:12px;
+        padding:17px;
+        min-height:100px;">
 
-        <div style="color:#64748B;font-size:12px;">
-        ANALYTICS
+        <div style="font-size:12px; color:#64748B;">
+            ANALYTICS
         </div>
 
         <div style="
             color:#12263F;
-            font-size:17px;
+            font-size:18px;
             font-weight:700;
-            margin-top:8px;">
-        Predictive Machine Learning
+            margin-top:10px;">
+            Machine Learning
         </div>
 
     </div>
@@ -429,46 +426,50 @@ with col3:
 
     st.markdown("""
     <div style="
-        background:white;
-        padding:17px;
-        border-radius:12px;
+        background:#FFFFFF;
         border:1px solid #E1E8F0;
         border-left:4px solid #D69E36;
-        min-height:95px;">
+        border-radius:12px;
+        padding:17px;
+        min-height:100px;">
 
-        <div style="color:#64748B;font-size:12px;">
-        DECISION SUPPORT
+        <div style="font-size:12px; color:#64748B;">
+            DECISION SUPPORT
         </div>
 
         <div style="
             color:#12263F;
-            font-size:17px;
+            font-size:18px;
             font-weight:700;
-            margin-top:8px;">
-        Customer Retention
+            margin-top:10px;">
+            Customer Retention
         </div>
 
     </div>
     """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 7. CUSTOMER ASSESSMENT FORM
-# =====================================================
+# ============================================================
+# 7. CUSTOMER ASSESSMENT
+# ============================================================
 
-st.markdown("## Customer Assessment")
+st.write("")
+
+st.header("Customer Assessment")
 
 st.caption(
-    "Enter the customer's profile, service and billing information."
+    "Enter customer demographic, service and billing information "
+    "to generate an individual churn prediction."
 )
+
 
 with st.form("customer_input_form"):
 
-    # -----------------------------------------------
-    # DEMOGRAPHICS
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # SECTION 1: DEMOGRAPHICS
+    # --------------------------------------------------------
 
-    st.markdown("### 01. Customer Demographics")
+    st.markdown("### 01 | Customer Demographics")
 
     with st.container(border=True):
 
@@ -503,19 +504,20 @@ with st.form("customer_input_form"):
         with col3:
 
             tenure = st.number_input(
-                "Tenure (Months)",
+                "Customer Tenure (Months)",
                 min_value=0,
                 max_value=72,
-                value=12
+                value=12,
+                step=1
             )
 
     st.write("")
 
-    # -----------------------------------------------
-    # SERVICES
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # SECTION 2: SERVICES
+    # --------------------------------------------------------
 
-    st.markdown("### 02. Customer Services")
+    st.markdown("### 02 | Customer Services")
 
     with st.container(border=True):
 
@@ -530,7 +532,7 @@ with st.form("customer_input_form"):
 
             multiple_lines = st.selectbox(
                 "Multiple Lines",
-                ["No", "Yes", "No phone service"]
+                ["No", "Yes"]
             )
 
             internet_service = st.selectbox(
@@ -542,43 +544,43 @@ with st.form("customer_input_form"):
 
             online_security = st.selectbox(
                 "Online Security",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
             online_backup = st.selectbox(
                 "Online Backup",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
             device_protection = st.selectbox(
                 "Device Protection",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
         with col3:
 
             tech_support = st.selectbox(
                 "Tech Support",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
             streaming_tv = st.selectbox(
                 "Streaming TV",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
             streaming_movies = st.selectbox(
                 "Streaming Movies",
-                ["Yes", "No", "No internet service"]
+                ["Yes", "No"]
             )
 
     st.write("")
 
-    # -----------------------------------------------
-    # CONTRACT AND BILLING
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # SECTION 3: CONTRACT AND BILLING
+    # --------------------------------------------------------
 
-    st.markdown("### 03. Contract and Billing")
+    st.markdown("### 03 | Contract and Billing")
 
     with st.container(border=True):
 
@@ -637,9 +639,9 @@ with st.form("customer_input_form"):
     )
 
 
-# =====================================================
-# 8. PREDICTION PROCESS
-# =====================================================
+# ============================================================
+# 8. CUSTOMER PREDICTION
+# ============================================================
 
 if submitted:
 
@@ -731,9 +733,9 @@ if submitted:
         st.error(f"Prediction failed: {e}")
 
 
-# =====================================================
+# ============================================================
 # 9. PREDICTION RESULTS
-# =====================================================
+# ============================================================
 
 if "prediction_result" in st.session_state:
 
@@ -744,15 +746,15 @@ if "prediction_result" in st.session_state:
 
     st.divider()
 
-    st.markdown("## Prediction Analysis")
+    st.header("Prediction Analysis")
 
     st.caption(
-        "Machine learning assessment and customer retention insights."
+        "Machine learning results and customer retention insights."
     )
 
-    # -----------------------------------------------
-    # METRIC CARDS
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # PREDICTION METRICS
+    # --------------------------------------------------------
 
     col1, col2, col3 = st.columns(3, gap="medium")
 
@@ -779,47 +781,51 @@ if "prediction_result" in st.session_state:
 
     st.write("")
 
-    # -----------------------------------------------
-    # VISUAL PROBABILITY
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # PROBABILITY VISUALIZATION
+    # --------------------------------------------------------
 
     col1, col2 = st.columns([2, 1], gap="large")
 
     with col1:
 
-        st.markdown("### Churn Probability")
+        st.subheader("Churn Probability")
 
         st.progress(
-            float(probability),
-            text=f"Estimated probability: {probability:.2%}"
+            probability,
+            text=f"Estimated churn probability: {probability:.2%}"
         )
 
         st.caption(
-            "The probability is compared against the selected "
-            "model's decision threshold."
+            "The model compares this probability with its "
+            "selected classification threshold."
         )
 
     with col2:
 
-        st.markdown("### Model Decision")
+        st.subheader("Prediction Decision")
 
         if prediction == 1:
 
-            st.error("⚠️ HIGH CHURN RISK")
+            st.error(
+                "⚠️ HIGH CHURN RISK\n\n"
+                "The model predicts CHURN."
+            )
 
         else:
 
-            st.success("✅ NOT CHURN")
+            st.success(
+                "✅ CUSTOMER RETENTION\n\n"
+                "The model predicts NOT CHURN."
+            )
 
-    st.write("")
-
-    # -----------------------------------------------
+    # --------------------------------------------------------
     # RETENTION RECOMMENDATIONS
-    # -----------------------------------------------
+    # --------------------------------------------------------
 
-    st.markdown("### Customer Retention Recommendations")
+    st.divider()
 
-    customer_values = result["customer_values"]
+    st.subheader("Customer Retention Recommendations")
 
     if prediction == 1:
 
@@ -868,16 +874,17 @@ if "prediction_result" in st.session_state:
     else:
 
         st.success(
-            "Continue regular customer engagement, "
-            "monitor customer satisfaction and maintain "
-            "service quality."
+            "Continue regular customer engagement, monitor "
+            "customer satisfaction and maintain service quality."
         )
 
-    # -----------------------------------------------
-    # TECHNICAL INFORMATION
-    # -----------------------------------------------
+    # --------------------------------------------------------
+    # TECHNICAL MODEL INFORMATION
+    # --------------------------------------------------------
 
-    with st.expander("View Technical Prediction Details"):
+    with st.expander("🔬 View Technical Prediction Details"):
+
+        st.markdown("#### Model Configuration")
 
         st.write("**Selected Model:**", model_name)
 
@@ -887,12 +894,12 @@ if "prediction_result" in st.session_state:
         )
 
         st.write(
-            "**Churn Probability:**",
+            "**Predicted Probability:**",
             f"{probability:.6f}"
         )
 
         st.write(
-            "**Prediction:**",
+            "**Classification:**",
             "Churn" if prediction == 1 else "Not Churn"
         )
 
@@ -905,21 +912,21 @@ if "prediction_result" in st.session_state:
         )
 
     st.caption(
-        "Predictions are machine learning estimates and "
-        "do not guarantee actual customer behavior."
+        "Note: Machine learning predictions are estimates "
+        "and do not guarantee actual customer behavior."
     )
 
 
-# =====================================================
+# ============================================================
 # 10. FOOTER
-# =====================================================
+# ============================================================
 
 st.divider()
 
 st.markdown("""
 <div style="
     text-align:center;
-    padding:12px;
+    padding:15px 5px;
     color:#8290A0;
     font-size:11px;
     letter-spacing:1px;">
