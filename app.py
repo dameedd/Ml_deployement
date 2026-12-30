@@ -6,7 +6,7 @@ from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "customer_churn_model.joblib"
-LOGO_PATH = BASE_DIR / "assets" / "dame_design.jpeg"
+LOGO_PATH = BASE_DIR / "assets" / "damee_design.jpeg"
 
 logo_img = Image.open(LOGO_PATH) if LOGO_PATH.exists() else "📊"
 
