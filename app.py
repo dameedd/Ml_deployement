@@ -164,6 +164,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checke
     color: #FFFFFF;
     box-shadow: 0 14px 30px -10px rgba(15, 34, 56, 0.28);
     margin-bottom: 1.25rem;
+    text-align: center;
 }
 
 .hero-eyebrow {
@@ -188,7 +189,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checke
 .hero-subtitle {
     font-size: 0.98rem;
     color: #CBD5E1;
-    margin: 0;
+    margin: 0 auto;
     max-width: 68ch;
 }
 
