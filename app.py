@@ -1,15 +1,18 @@
+from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
-from pathlib import Path
+from PIL import Image
 
-# =====================================================
-# 1. APPLICATION CONFIGURATION
-# =====================================================
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "models" / "customer_churn_model.joblib"
+LOGO_PATH = BASE_DIR / "assets" / "dame_design.jpeg"
+
+logo_img = Image.open(LOGO_PATH) if LOGO_PATH.exists() else "📊"
 
 st.set_page_config(
     page_title="Customer Intelligence | Churn Prediction",
-    page_icon="📊",
+    page_icon=logo_img,
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -419,10 +422,11 @@ except Exception as e:
 # =====================================================
 
 with st.sidebar:
+    if LOGO_PATH.exists():
+        st.image(str(LOGO_PATH), width=72)
     st.markdown(
         """
         <div style="padding: 4px 0 12px 0;">
-            <div style="font-size: 28px; margin-bottom: 6px;">📊</div>
             <div style="font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.15;">
                 CUSTOMER <span style="color:#2DD4BF;">INTELLIGENCE</span>
             </div>
